@@ -1,0 +1,23 @@
+import { Logo } from "@/components/Logo";
+import { requireUser } from "@/lib/auth/session";
+import { logoutAction } from "../(auth)/actions";
+
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const user = await requireUser();
+  return (
+    <div className="flex flex-1 flex-col">
+      <header className="border-b border-line bg-cream/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+          <Logo href="/app" size={30} />
+          <div className="flex items-center gap-4 text-sm">
+            <span className="hidden text-ink-soft sm:inline">{user.name || user.email}</span>
+            <form action={logoutAction}>
+              <button className="font-semibold text-ink hover:text-orange-deep">Log out</button>
+            </form>
+          </div>
+        </div>
+      </header>
+      <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">{children}</div>
+    </div>
+  );
+}
