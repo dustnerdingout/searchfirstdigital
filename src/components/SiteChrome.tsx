@@ -1,15 +1,28 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 
-/** Marketing header shared by the homepage and legal pages. */
-export function SiteHeader({ signedIn = false }: { signedIn?: boolean }) {
+const NAV = [
+  ["Features", "/features"],
+  ["How it works", "/how-it-works"],
+] as const;
+
+/** Marketing header shared by the homepage, feature pages and legal pages. */
+export function SiteHeader({ signedIn = false, active }: { signedIn?: boolean; active?: (typeof NAV)[number][1] }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-white/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5">
         <Logo size={30} />
         <nav className="flex items-center gap-7 text-sm" aria-label="Main">
-          <Link href="/#features" className="hidden text-ink-soft transition-colors hover:text-ink md:inline">Features</Link>
-          <Link href="/#how" className="hidden text-ink-soft transition-colors hover:text-ink md:inline">How it works</Link>
+          {NAV.map(([label, href]) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active === href ? "page" : undefined}
+              className={`hidden transition-colors hover:text-ink md:inline ${active === href ? "font-medium text-ink" : "text-ink-soft"}`}
+            >
+              {label}
+            </Link>
+          ))}
           {signedIn ? (
             <Link href="/app" className="btn-dark px-4 py-2">Open workspace</Link>
           ) : (
@@ -26,7 +39,7 @@ export function SiteHeader({ signedIn = false }: { signedIn?: boolean }) {
 
 export function SiteFooter() {
   const cols: [string, [string, string][]][] = [
-    ["Product", [["Features", "/#features"], ["How it works", "/#how"], ["Start free", "/signup"], ["Log in", "/login"]]],
+    ["Product", [["Features", "/features"], ["How it works", "/how-it-works"], ["Start free", "/signup"], ["Log in", "/login"]]],
     ["Legal", [["Privacy", "/privacy"], ["Terms", "/terms"]]],
   ];
   return (
@@ -55,5 +68,28 @@ export function SiteFooter() {
         © {new Date().getFullYear()} Search First Digital. All rights reserved.
       </div>
     </footer>
+  );
+}
+
+/** Dark closing call to action used at the bottom of marketing pages. */
+export function SiteCta({
+  title = "Put search first.",
+  body = "Create a free account and run your first site audit today.",
+  signedIn = false,
+}: {
+  title?: string;
+  body?: string;
+  signedIn?: boolean;
+}) {
+  return (
+    <section className="px-5 pb-24 sm:pb-32">
+      <div className="mx-auto max-w-6xl rounded-[2rem] bg-ink px-8 py-16 text-center sm:py-20">
+        <h2 className="text-4xl font-semibold tracking-[-0.03em] text-balance text-white sm:text-5xl">{title}</h2>
+        <p className="mx-auto mt-4 max-w-lg text-lg text-white/70">{body}</p>
+        <Link href={signedIn ? "/app" : "/signup"} className="btn-primary mt-8 px-6 py-3 text-base">
+          {signedIn ? "Open workspace" : "Create a free account"}
+        </Link>
+      </div>
+    </section>
   );
 }

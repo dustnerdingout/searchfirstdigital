@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteCta, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { currentUser } from "@/lib/auth/session";
 
 const FEATURES = [
@@ -55,9 +55,9 @@ export default async function Home() {
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <Link href={cta.href} className="btn-primary px-6 py-3 text-base">{cta.label}</Link>
-            <a href="#features" className="text-base font-medium text-ink transition-colors hover:text-orange-deep">
+            <Link href="/how-it-works" className="text-base font-medium text-ink transition-colors hover:text-orange-deep">
               See how it works <span aria-hidden="true">→</span>
-            </a>
+            </Link>
           </div>
         </section>
 
@@ -87,6 +87,11 @@ export default async function Home() {
                 </article>
               ))}
             </div>
+            <div className="mt-12 text-center">
+              <Link href="/features" className="text-base font-medium text-ink transition-colors hover:text-orange-deep">
+                Explore all features <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -103,19 +108,15 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
+            <div className="mt-12">
+              <Link href="/how-it-works" className="text-base font-medium text-ink transition-colors hover:text-orange-deep">
+                See the full walkthrough <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </section>
 
-        {/* Closing call to action */}
-        <section className="px-5 pb-24 sm:pb-32">
-          <div className="mx-auto max-w-6xl rounded-[2rem] bg-ink px-8 py-16 text-center sm:py-20">
-            <h2 className="text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">Put search first.</h2>
-            <p className="mx-auto mt-4 max-w-lg text-lg text-white/70">Create a free account and run your first site audit today.</p>
-            <Link href={cta.href} className="btn-primary mt-8 px-6 py-3 text-base">
-              {user ? "Open workspace" : "Create a free account"}
-            </Link>
-          </div>
-        </section>
+        <SiteCta signedIn={Boolean(user)} />
       </main>
 
       <SiteFooter />
