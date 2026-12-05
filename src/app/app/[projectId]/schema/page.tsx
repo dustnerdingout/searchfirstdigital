@@ -34,7 +34,7 @@ export default async function SchemaPage({ params }: PageProps<"/app/[projectId]
 
       {docs.length > 0 && (
         <section className="mt-10">
-          <h2 className="mb-3 font-display text-xl font-bold">Saved schema</h2>
+          <h2 className="mb-3 font-display text-xl font-semibold">Saved schema</h2>
           <div className="space-y-3">
             {docs.map((d) => (
               <details key={d.id} className="card">

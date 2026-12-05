@@ -33,7 +33,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
         {mode === "signup" && <p className="mt-1 text-xs text-muted">At least 8 characters.</p>}
       </div>
       {state.error && (
-        <p role="alert" className="rounded-lg bg-[#fbe6e2] px-3 py-2 text-sm text-bad">
+        <p role="alert" className="rounded-xl bg-[#fdecea] px-3 py-2 text-sm text-bad">
           {state.error}
         </p>
       )}

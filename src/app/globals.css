@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
-/* Search First Digital: cream, ink, signal orange. */
+/* Search First Digital: white space, near black ink, orange used sparingly. */
 :root {
-  --cream: #fef8f1;
+  --cream: #ffffff;
   --paper: #ffffff;
-  --ink: #171e20;
-  --ink-soft: #4a5356;
-  --muted: #7c8487;
-  --line: #e9e1d6;
-  --orange: #fb6942;
-  --orange-deep: #e1532d;
-  --orange-wash: #fff0e8;
-  --good: #1f8a5b;
-  --warn: #c98a12;
-  --bad: #d23f2a;
+  --mist: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-soft: #515154;
+  --muted: #86868b;
+  --line: #e5e5ea;
+  --orange: #f2613a;
+  --orange-deep: #d24a22;
+  --orange-wash: #fff2ec;
+  --good: #1a7f4e;
+  --warn: #b7791f;
+  --bad: #c8372d;
 }
 
 @theme inline {
   --color-cream: var(--cream);
   --color-paper: var(--paper);
+  --color-mist: var(--mist);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
@@ -30,18 +32,20 @@
   --color-warn: var(--warn);
   --color-bad: var(--bad);
   --font-sans: var(--font-inter);
-  --font-display: var(--font-outfit);
+  --font-display: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.006em;
 }
 
 ::selection {
   background: var(--orange);
-  color: var(--cream);
+  color: #fff;
 }
 
 :focus-visible {
@@ -50,28 +54,28 @@ body {
 }
 
 @utility btn {
-  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
   @apply btn bg-orange text-white hover:bg-orange-deep;
 }
 @utility btn-dark {
-  @apply btn bg-ink text-cream hover:bg-black;
+  @apply btn bg-ink text-white hover:bg-black;
 }
 @utility btn-ghost {
-  @apply btn border border-line bg-paper text-ink hover:border-ink;
+  @apply btn border border-line bg-paper text-ink hover:border-muted;
 }
 @utility card {
-  @apply rounded-xl border border-line bg-paper;
+  @apply rounded-2xl border border-line bg-paper;
 }
 @utility input {
-  @apply w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-muted focus:border-ink focus:outline-none;
+  @apply w-full rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-muted transition-shadow focus:border-ink focus:ring-4 focus:ring-ink/5 focus:outline-none;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-medium text-ink;
 }
 @utility eyebrow {
-  @apply text-xs font-semibold tracking-[0.14em] text-orange uppercase;
+  @apply text-sm font-semibold text-orange-deep;
 }
 
 @layer components {
@@ -79,7 +83,7 @@ body {
     @apply w-full text-left text-sm;
   }
   .data-table th {
-    @apply border-b border-line px-3 py-2 text-xs font-semibold tracking-wide whitespace-nowrap text-muted uppercase;
+    @apply border-b border-line px-3 py-2.5 text-xs font-medium whitespace-nowrap text-muted;
   }
   .data-table td {
     @apply border-b border-line px-3 py-2.5 align-top;

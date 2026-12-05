@@ -21,7 +21,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/app">) 
       </PageHeader>
 
       <section className="card mb-8 p-5">
-        <h2 className="mb-4 font-display text-lg font-bold">Add a site</h2>
+        <h2 className="mb-4 font-display text-lg font-semibold">Add a site</h2>
         <NewProjectForm />
       </section>
 
@@ -33,10 +33,10 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/app">) 
               <Link key={p.id} href={`/app/${p.id}`} className="card group p-5 transition hover:border-ink">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate font-display text-lg font-bold group-hover:text-orange-deep">{p.name}</p>
+                    <p className="truncate font-display text-lg font-semibold group-hover:text-orange-deep">{p.name}</p>
                     <p className="truncate text-sm text-muted">{p.domain}</p>
                   </div>
-                  <span className={`font-display text-2xl font-bold ${scoreColor(score)}`}>{score ?? "n/a"}</span>
+                  <span className={`font-display text-2xl font-semibold ${scoreColor(score)}`}>{score ?? "n/a"}</span>
                 </div>
                 <p className="mt-4 text-xs text-muted">
                   {scores[i] ? `Last audit ${fmt.date(scores[i]!.created_at)}` : "No audit yet"}

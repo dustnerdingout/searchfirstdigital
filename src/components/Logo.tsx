@@ -2,8 +2,8 @@ import Link from "next/link";
 
 /** Magnifier + bars + cursor mark, drawn inline so it inherits no extra request. */
 export function Mark({ size = 32, tone = "dark" }: { size?: number; tone?: "dark" | "light" }) {
-  const ink = tone === "dark" ? "#171E20" : "#FEF8F1";
-  const gap = tone === "dark" ? "#FEF8F1" : "#171E20";
+  const ink = tone === "dark" ? "#1D1D1F" : "#FFFFFF";
+  const gap = tone === "dark" ? "#FFFFFF" : "#1D1D1F";
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
       <circle cx="42" cy="42" r="29" fill="none" stroke={ink} strokeWidth="10" />
@@ -27,7 +27,7 @@ export function Logo({ href = "/", tone = "dark", size = 34 }: { href?: string; 
     <Link href={href} className="inline-flex items-center gap-2.5" aria-label="Search First Digital home">
       <Mark size={size} tone={tone} />
       <span className="flex flex-col leading-none">
-        <span className={`font-display text-[1.15rem] font-extrabold tracking-tight ${tone === "dark" ? "text-ink" : "text-cream"}`}>
+        <span className={`text-[1.1rem] font-bold tracking-[-0.02em] ${tone === "dark" ? "text-ink" : "text-cream"}`}>
           Search First
         </span>
         <span className="mt-1 flex items-center gap-1.5">

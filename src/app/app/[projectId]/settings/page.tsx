@@ -48,7 +48,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
       <section className="card mb-6 p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold">Google Search Console and GA4</h2>
+            <h2 className="font-display text-lg font-semibold">Google Search Console and GA4</h2>
             <p className="text-sm text-ink-soft">Read only access. Pulls queries, pages, landing page conversions and revenue.</p>
           </div>
           {conn ? <Badge tone="good">Connected {fmt.date(conn.connected_at)}</Badge> : <Badge>Not connected</Badge>}
@@ -93,13 +93,13 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
       </section>
 
       <section className="card mb-6 p-5">
-        <h2 className="font-display text-lg font-bold">Lead tracking key</h2>
+        <h2 className="font-display text-lg font-semibold">Lead tracking key</h2>
         <p className="mb-2 text-sm text-ink-soft">Used by the tracking snippet on the Revenue page. Anyone with the snippet can post leads, so it is not a secret, but it only accepts leads.</p>
         <code className="rounded bg-cream px-2 py-1 font-mono text-sm">{project.lead_key}</code>
       </section>
 
       <section className="card border-bad/40 p-5">
-        <h2 className="font-display text-lg font-bold text-bad">Delete this site</h2>
+        <h2 className="font-display text-lg font-semibold text-bad">Delete this site</h2>
         <p className="mb-3 text-sm text-ink-soft">Removes every audit, map, import and lead for {project.domain}. This can&apos;t be undone.</p>
         {error === "confirm" && <p className="mb-2 text-sm text-bad">Type the domain exactly to confirm.</p>}
         <form action={deleteProjectAction.bind(null, project.id)} className="flex flex-wrap gap-2">

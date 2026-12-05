@@ -26,11 +26,11 @@ export default async function IntentIndex({ params }: PageProps<"/app/[projectId
 
       {maps.length > 0 && (
         <section className="mt-10">
-          <h2 className="mb-3 font-display text-xl font-bold">Saved maps</h2>
+          <h2 className="mb-3 font-display text-xl font-semibold">Saved maps</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {maps.map((m) => (
               <Link key={m.id} href={`/app/${project.id}/intent/${m.id}`} className="card p-4 hover:border-ink">
-                <p className="font-display font-bold">{m.seed}</p>
+                <p className="font-display font-semibold">{m.seed}</p>
                 <p className="text-sm text-muted">{m.location ?? "No location"} · {fmt.date(m.created_at)}</p>
               </Link>
             ))}

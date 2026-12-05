@@ -57,7 +57,7 @@ export default async function AuditIndex({ params }: PageProps<"/app/[projectId]
                     <Badge tone={a.status === "done" ? "good" : a.status === "failed" ? "bad" : "orange"}>{a.status}</Badge>
                   </td>
                   <td>{a.pages_crawled}</td>
-                  <td className={`font-display font-bold ${scoreColor(a.overall)}`}>{a.overall ?? "n/a"}</td>
+                  <td className={`font-display font-semibold ${scoreColor(a.overall)}`}>{a.overall ?? "n/a"}</td>
                   <td className="text-right">
                     <Link className="font-semibold text-orange-deep hover:underline" href={`/app/${project.id}/audit/${a.id}`}>Open</Link>
                   </td>

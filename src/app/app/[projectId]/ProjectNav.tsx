@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 
 const TABS = [
   { href: "", label: "Overview" },
-  { href: "/intent", label: "Intent map", pillar: "1" },
-  { href: "/audit", label: "Site audit", pillar: "2" },
-  { href: "/schema", label: "Schema", pillar: "2" },
-  { href: "/queries", label: "Query intel", pillar: "3" },
-  { href: "/attribution", label: "Revenue", pillar: "4" },
+  { href: "/intent", label: "Intent map" },
+  { href: "/audit", label: "Site audit" },
+  { href: "/schema", label: "Schema" },
+  { href: "/queries", label: "Query intel" },
+  { href: "/attribution", label: "Revenue" },
   { href: "/settings", label: "Settings" },
 ];
 
@@ -27,15 +27,10 @@ export function ProjectNav({ projectId }: { projectId: string }) {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-1.5 border-b-2 px-3 py-3 text-sm font-semibold transition-colors ${
-                  active ? "border-orange text-ink" : "border-transparent text-ink-soft hover:text-ink"
+                className={`flex items-center border-b-2 px-3 py-3 text-sm font-medium transition-colors ${
+                  active ? "border-ink text-ink" : "border-transparent text-ink-soft hover:text-ink"
                 }`}
               >
-                {tab.pillar && (
-                  <span className={`rounded px-1 text-[0.65rem] ${active ? "bg-orange text-white" : "bg-[#f1ece4] text-muted"}`}>
-                    {tab.pillar}
-                  </span>
-                )}
                 {tab.label}
               </Link>
             </li>

@@ -65,7 +65,7 @@ export default async function AttributionPage({ params }: PageProps<"/app/[proje
 
           <div className="mb-10 grid gap-6 lg:grid-cols-2">
             <section className="card p-5">
-              <h2 className="mb-4 font-display font-bold">By channel</h2>
+              <h2 className="mb-4 font-display font-semibold">By channel</h2>
               <ul className="space-y-3 text-sm">
                 {report.byChannel.map((c) => (
                   <li key={c.channel}>
@@ -75,7 +75,7 @@ export default async function AttributionPage({ params }: PageProps<"/app/[proje
                         {fmt.int(c.conversions)} conv{c.leads ? ` · ${c.leads} leads` : ""}{c.revenue ? ` · ${fmt.money(c.revenue)}` : ""}
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#efe8de]">
+                    <div className="h-2 rounded-full bg-[#ececf0]">
                       <div
                         className={`h-full rounded-full ${c.channel === "organic" || c.channel === "ai" ? "bg-orange" : "bg-ink/40"}`}
                         style={{ width: `${((c.conversions + c.leads) / maxChannel) * 100}%` }}
@@ -86,7 +86,7 @@ export default async function AttributionPage({ params }: PageProps<"/app/[proje
               </ul>
             </section>
             <section className="card p-5">
-              <h2 className="mb-4 font-display font-bold">AI citations that converted</h2>
+              <h2 className="mb-4 font-display font-semibold">AI citations that converted</h2>
               {report.byAiEngine.length === 0 ? (
                 <p className="text-sm text-ink-soft">
                   No leads from ChatGPT, Perplexity, Gemini, Copilot or Claude yet. The snippet tags them automatically by referrer.
@@ -106,7 +106,7 @@ export default async function AttributionPage({ params }: PageProps<"/app/[proje
 
           <div className="mb-10 grid gap-6 xl:grid-cols-2">
             <section>
-              <h2 className="mb-3 font-display text-xl font-bold">Queries that make money</h2>
+              <h2 className="mb-3 font-display text-xl font-semibold">Queries that make money</h2>
               <div className="card overflow-x-auto">
                 <table className="data-table">
                   <thead><tr><th>Query</th><th>Clicks</th><th>Conv</th><th>Revenue</th></tr></thead>
@@ -125,7 +125,7 @@ export default async function AttributionPage({ params }: PageProps<"/app/[proje
               </div>
             </section>
             <section>
-              <h2 className="mb-3 font-display text-xl font-bold">Landing pages</h2>
+              <h2 className="mb-3 font-display text-xl font-semibold">Landing pages</h2>
               <div className="card overflow-x-auto">
                 <table className="data-table">
                   <thead><tr><th>Page</th><th>Sessions</th><th>Conv</th><th>Rate</th><th>Revenue</th></tr></thead>
@@ -147,7 +147,7 @@ export default async function AttributionPage({ params }: PageProps<"/app/[proje
 
           {report.vanity.length > 0 && (
             <section className="mb-10">
-              <h2 className="mb-1 font-display text-xl font-bold">Vanity queries</h2>
+              <h2 className="mb-1 font-display text-xl font-semibold">Vanity queries</h2>
               <p className="mb-3 text-sm text-ink-soft">High visibility, zero conversions. Fix the page&apos;s offer or stop reporting these as wins.</p>
               <div className="flex flex-wrap gap-2">
                 {report.vanity.slice(0, 30).map((q) => (
@@ -161,7 +161,7 @@ export default async function AttributionPage({ params }: PageProps<"/app/[proje
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div>
-          <h2 className="mb-1 font-display text-xl font-bold">Lead tracking snippet</h2>
+          <h2 className="mb-1 font-display text-xl font-semibold">Lead tracking snippet</h2>
           <p className="mb-3 text-sm text-ink-soft">
             Paste before <code className="font-mono">&lt;/body&gt;</code> on {project.domain}. It remembers the first landing page,
             referrer and UTM tags, then records a lead on any form submit. No cookies, no personal data. Set a lead value with{" "}
@@ -170,7 +170,7 @@ export default async function AttributionPage({ params }: PageProps<"/app/[proje
           <CopyBlock code={snippet} label="Tracking snippet" />
         </div>
         <div>
-          <h2 className="mb-3 font-display text-xl font-bold">Recent leads</h2>
+          <h2 className="mb-3 font-display text-xl font-semibold">Recent leads</h2>
           {leads.length === 0 ? (
             <p className="text-sm text-ink-soft">None yet. Submit a test form on your site after installing the snippet.</p>
           ) : (

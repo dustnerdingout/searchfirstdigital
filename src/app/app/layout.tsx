@@ -6,13 +6,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const user = await requireUser();
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-line bg-cream/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-line bg-white/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
           <Logo href="/app" size={30} />
           <div className="flex items-center gap-4 text-sm">
             <span className="hidden text-ink-soft sm:inline">{user.name || user.email}</span>
             <form action={logoutAction}>
-              <button className="font-semibold text-ink hover:text-orange-deep">Log out</button>
+              <button className="text-ink-soft hover:text-ink">Log out</button>
             </form>
           </div>
         </div>

@@ -39,7 +39,7 @@ export default async function AuditDetail({ params, searchParams }: PageProps<"/
             <span className="font-semibold">{audit.pages_crawled} of up to {audit.max_pages} pages</span>
             <span className="text-muted">{audit.status === "queued" ? "Starting" : "Checking pages, robots, sitemap and speed"}</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-[#efe8de]">
+          <div className="h-2 overflow-hidden rounded-full bg-[#ececf0]">
             <div className="h-full rounded-full bg-orange transition-all" style={{ width: `${Math.max(4, (audit.pages_crawled / audit.max_pages) * 100)}%` }} />
           </div>
           <p className="mt-4 text-sm text-ink-soft">You can leave this page. The audit keeps running and results show up in the audit list.</p>
@@ -117,7 +117,7 @@ export default async function AuditDetail({ params, searchParams }: PageProps<"/
 
         <aside className="space-y-6">
           <div className="card p-5">
-            <h3 className="mb-3 font-display font-bold">Crawler access</h3>
+            <h3 className="mb-3 font-display font-semibold">Crawler access</h3>
             <ul className="space-y-2 text-sm">
               {r.robots.crawlerAccess.map((c) => (
                 <li key={c.agent} className="flex items-center justify-between gap-2">
@@ -130,20 +130,20 @@ export default async function AuditDetail({ params, searchParams }: PageProps<"/
             </ul>
           </div>
           <div className="card space-y-2 p-5 text-sm">
-            <h3 className="mb-1 font-display font-bold">Discovery files</h3>
+            <h3 className="mb-1 font-display font-semibold">Discovery files</h3>
             <p className="flex justify-between"><span>robots.txt</span><Badge tone={r.robots.found ? "good" : "warn"}>{r.robots.found ? "Found" : "Missing"}</Badge></p>
             <p className="flex justify-between"><span>XML sitemap</span><Badge tone={r.sitemap.found ? "good" : "warn"}>{r.sitemap.found ? `${fmt.int(r.sitemap.urlCount)} URLs` : "Missing"}</Badge></p>
             <p className="flex justify-between"><span>llms.txt</span><Badge tone={r.llmsTxt.found ? "good" : "plain"}>{r.llmsTxt.found ? "Found" : "Not found"}</Badge></p>
           </div>
           <Link href={`/app/${project.id}/schema`} className="card block p-5 text-sm hover:border-ink">
-            <h3 className="mb-1 font-display font-bold">Fix schema gaps</h3>
+            <h3 className="mb-1 font-display font-semibold">Fix schema gaps</h3>
             <p className="text-ink-soft">Generate Organization, LocalBusiness, Service and Product JSON-LD in the schema builder →</p>
           </Link>
         </aside>
       </div>
 
       <section className="mt-10">
-        <h2 className="mb-3 font-display text-xl font-bold">Pages</h2>
+        <h2 className="mb-3 font-display text-xl font-semibold">Pages</h2>
         <div className="card overflow-x-auto">
           <table className="data-table">
             <thead>
@@ -177,7 +177,7 @@ function IssueCard({ issue }: { issue: Issue }) {
           <div>
             <div className="mb-1 flex flex-wrap items-center gap-2">
               <Badge tone={SEVERITY_TONE[issue.severity]}>{issue.severity}</Badge>
-              <span className="text-xs font-semibold tracking-wide text-muted uppercase">{issue.category === "ai" ? "AI readiness" : issue.category}</span>
+              <span className="text-xs font-medium text-muted">{issue.category === "ai" ? "AI readiness" : issue.category}</span>
             </div>
             <p className="font-semibold text-ink">{issue.title}</p>
           </div>

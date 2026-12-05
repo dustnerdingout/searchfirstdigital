@@ -35,7 +35,7 @@ export default async function OverviewPage({ params }: PageProps<"/app/[projectI
       {remaining.length > 0 && (
         <section className="card mb-8 p-5">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold">Setup checklist</h2>
+            <h2 className="font-display text-lg font-semibold">Setup checklist</h2>
             <span className="text-sm text-muted">{steps.length - remaining.length} of {steps.length} done</span>
           </div>
           <ul className="divide-y divide-line">
@@ -115,8 +115,8 @@ function PillarCard({ n, title, href, cta, children }: { n: string; title: strin
   return (
     <section className="card flex flex-col p-5">
       <div className="mb-3 flex items-center gap-2.5">
-        <span className="grid size-7 place-items-center rounded-md bg-ink font-display text-sm font-bold text-cream">{n}</span>
-        <h2 className="font-display text-lg font-bold">{title}</h2>
+        <span className="grid size-7 place-items-center rounded-md bg-ink font-display text-sm font-semibold text-cream">{n}</span>
+        <h2 className="font-display text-lg font-semibold">{title}</h2>
       </div>
       <div className="flex-1">{children}</div>
       <Link href={href} className="mt-4 self-start text-sm font-semibold text-orange-deep hover:underline">

@@ -45,7 +45,7 @@ export default async function QueriesPage({ params, searchParams }: PageProps<"/
         <ImportForm projectId={project.id} kinds={kinds} />
         <div className="card p-5">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-display font-bold">Data sources</h2>
+            <h2 className="font-display font-semibold">Data sources</h2>
             <Link href={`/app/${project.id}/settings`} className="text-sm font-semibold text-orange-deep hover:underline">Google sync</Link>
           </div>
           {imports.length === 0 ? (
@@ -82,7 +82,7 @@ export default async function QueriesPage({ params, searchParams }: PageProps<"/
           </div>
 
           <section className="mb-10">
-            <h2 className="mb-3 font-display text-xl font-bold">Opportunities <span className="text-muted">{opportunities.length}</span></h2>
+            <h2 className="mb-3 font-display text-xl font-semibold">Opportunities <span className="text-muted">{opportunities.length}</span></h2>
             {opportunities.length === 0 ? (
               <p className="text-sm text-ink-soft">No gaps flagged with the current data. Adding Google Ads search terms usually surfaces the biggest ones.</p>
             ) : (
@@ -104,7 +104,7 @@ export default async function QueriesPage({ params, searchParams }: PageProps<"/
 
           <section>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-display text-xl font-bold">Query matrix</h2>
+              <h2 className="font-display text-xl font-semibold">Query matrix</h2>
               <div className="flex flex-wrap gap-1.5">
                 {FILTERS.map((f) => (
                   <Link
@@ -149,5 +149,5 @@ export default async function QueriesPage({ params, searchParams }: PageProps<"/
 }
 
 function Dash() {
-  return <span className="text-[#c9c2b8]">·</span>;
+  return <span className="text-[#c7c7cc]">·</span>;
 }

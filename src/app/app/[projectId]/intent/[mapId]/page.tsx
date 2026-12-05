@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Intent map" };
 const INTENT_COLOR: Record<Intent, string> = {
   transactional: "#fb6942",
   commercial: "#f2b84b",
-  local: "#1f8a5b",
+  local: "#1a7f4e",
   informational: "#4a7fa8",
   navigational: "#7c8487",
 };
@@ -42,7 +42,7 @@ export default async function IntentMapPage({ params }: PageProps<"/app/[project
 
       <div className="mb-8 grid gap-4 md:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="card p-4">
-          <p className="mb-2 text-xs font-semibold tracking-wide text-muted uppercase">Intent mix</p>
+          <p className="mb-2 text-xs font-medium text-muted">Intent mix</p>
           <div className="flex h-3 overflow-hidden rounded-full">
             {(Object.keys(map.intentMix) as Intent[]).map((k) =>
               map.intentMix[k] ? <div key={k} style={{ width: `${(map.intentMix[k] / totalIntent) * 100}%`, background: INTENT_COLOR[k] }} title={`${k}: ${map.intentMix[k]}`} /> : null,
@@ -63,7 +63,7 @@ export default async function IntentMapPage({ params }: PageProps<"/app/[project
 
       <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
         <aside className="card h-fit p-5 lg:sticky lg:top-6">
-          <h2 className="mb-3 font-display font-bold">Navigation</h2>
+          <h2 className="mb-3 font-display font-semibold">Navigation</h2>
           <p className="mb-2 font-mono text-xs text-muted">{map.hub.url}</p>
           <ul className="space-y-3 text-sm">
             {map.navigation.map((n) => (
@@ -90,7 +90,7 @@ export default async function IntentMapPage({ params }: PageProps<"/app/[project
                     <Badge tone="plain">{c.stage}</Badge>
                     {c.existingCoverage && <Badge tone="good">Already ranking</Badge>}
                   </div>
-                  <p className="font-display text-lg font-bold">{c.name}</p>
+                  <p className="font-display text-lg font-semibold">{c.name}</p>
                   <p className="font-mono text-xs text-orange-deep">{c.url}</p>
                 </div>
                 <span className="text-sm text-muted">{c.keywords.length} {c.keywords.length === 1 ? "query" : "queries"}</span>

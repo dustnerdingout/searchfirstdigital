@@ -5,7 +5,7 @@ export function PageHeader({ eyebrow, title, children, actions }: { eyebrow?: st
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">
         {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-        <h1 className="font-display text-3xl font-bold tracking-tight text-ink">{title}</h1>
+        <h1 className="text-3xl font-semibold tracking-[-0.025em] text-ink">{title}</h1>
         {children && <div className="mt-2 text-ink-soft">{children}</div>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -24,11 +24,11 @@ export function ScoreRing({ score, label, size = 96 }: { score: number | null; l
   const r = 42;
   const c = 2 * Math.PI * r;
   const pct = Math.max(0, Math.min(100, score ?? 0)) / 100;
-  const stroke = score == null ? "#c9c2b8" : score >= 80 ? "#1f8a5b" : score >= 55 ? "#c98a12" : "#d23f2a";
+  const stroke = score == null ? "#c7c7cc" : score >= 80 ? "#1a7f4e" : score >= 55 ? "#b7791f" : "#c8372d";
   return (
     <div className="flex flex-col items-center gap-2">
       <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={`${label}: ${score ?? "no score"}`}>
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#efe8de" strokeWidth="9" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#ececf0" strokeWidth="9" />
         <circle
           cx="50"
           cy="50"
@@ -40,20 +40,20 @@ export function ScoreRing({ score, label, size = 96 }: { score: number | null; l
           strokeDasharray={`${c * pct} ${c}`}
           transform="rotate(-90 50 50)"
         />
-        <text x="50" y="57" textAnchor="middle" className="font-display" fontSize="24" fontWeight="700" fill="#171E20">
+        <text x="50" y="57" textAnchor="middle" className="font-display" fontSize="24" fontWeight="600" fill="#1D1D1F">
           {score ?? "n/a"}
         </text>
       </svg>
-      <span className="text-xs font-semibold tracking-wide text-ink-soft uppercase">{label}</span>
+      <span className="text-sm font-medium text-ink-soft">{label}</span>
     </div>
   );
 }
 
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
-    <div className="card p-4">
-      <p className="text-xs font-semibold tracking-wide text-muted uppercase">{label}</p>
-      <p className="mt-1 font-display text-2xl font-bold text-ink">{value}</p>
+    <div className="card p-5">
+      <p className="text-sm text-muted">{label}</p>
+      <p className="mt-1 text-2xl font-semibold tracking-tight text-ink">{value}</p>
       {hint && <p className="mt-1 text-xs text-ink-soft">{hint}</p>}
     </div>
   );
@@ -62,20 +62,20 @@ export function Stat({ label, value, hint }: { label: string; value: ReactNode; 
 const BADGE_TONES = {
   orange: "bg-orange-wash text-orange-deep",
   ink: "bg-ink text-cream",
-  good: "bg-[#e5f4ec] text-good",
-  warn: "bg-[#fbf1dc] text-[#8a5d05]",
-  bad: "bg-[#fbe6e2] text-bad",
-  plain: "bg-[#f1ece4] text-ink-soft",
+  good: "bg-[#e8f5ee] text-good",
+  warn: "bg-[#fdf5e6] text-[#8a5a0b]",
+  bad: "bg-[#fdecea] text-bad",
+  plain: "bg-[#f2f2f5] text-ink-soft",
 } as const;
 
 export function Badge({ children, tone = "plain" }: { children: ReactNode; tone?: keyof typeof BADGE_TONES }) {
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${BADGE_TONES[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${BADGE_TONES[tone]}`}>{children}</span>;
 }
 
 export function Empty({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="card flex flex-col items-center px-6 py-12 text-center">
-      <p className="font-display text-lg font-bold text-ink">{title}</p>
+      <p className="text-lg font-semibold text-ink">{title}</p>
       {children && <div className="mt-2 max-w-md text-sm text-ink-soft">{children}</div>}
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -84,8 +84,8 @@ export function Empty({ title, children, action }: { title: string; children?: R
 
 export function Notice({ tone = "plain", children }: { tone?: "plain" | "bad" | "good"; children: ReactNode }) {
   const cls =
-    tone === "bad" ? "border-bad/30 bg-[#fbe6e2] text-bad" : tone === "good" ? "border-good/30 bg-[#e5f4ec] text-good" : "border-line bg-paper text-ink-soft";
-  return <div className={`rounded-lg border px-4 py-3 text-sm ${cls}`}>{children}</div>;
+    tone === "bad" ? "border-bad/30 bg-[#fdecea] text-bad" : tone === "good" ? "border-good/30 bg-[#e8f5ee] text-good" : "border-line bg-paper text-ink-soft";
+  return <div className={`rounded-xl border px-4 py-3 text-sm ${cls}`}>{children}</div>;
 }
 
 export const fmt = {

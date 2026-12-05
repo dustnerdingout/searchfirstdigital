@@ -7,13 +7,13 @@ import { validateJsonLd, validateJsonLdText, type SchemaFinding } from "@/lib/sc
 import { saveSchemaAction } from "../actions";
 
 const LEVEL_TONE: Record<SchemaFinding["level"], string> = {
-  error: "bg-[#fbe6e2] text-bad",
-  warning: "bg-[#fbf1dc] text-[#8a5d05]",
-  info: "bg-[#f1ece4] text-ink-soft",
+  error: "bg-[#fdecea] text-bad",
+  warning: "bg-[#fdf5e6] text-[#8a5a0b]",
+  info: "bg-[#f2f2f5] text-ink-soft",
 };
 
 function Findings({ findings }: { findings: SchemaFinding[] }) {
-  if (findings.length === 0) return <p className="rounded-lg bg-[#e5f4ec] px-3 py-2 text-sm text-good">No problems found.</p>;
+  if (findings.length === 0) return <p className="rounded-lg bg-[#e8f5ee] px-3 py-2 text-sm text-good">No problems found.</p>;
   return (
     <ul className="space-y-1.5">
       {findings.map((f, i) => (
@@ -133,7 +133,7 @@ export function SchemaBuilder({ projectId, defaults }: { projectId: string; defa
       </section>
 
       <section>
-        <h2 className="mb-1 font-display text-xl font-bold">Check existing markup</h2>
+        <h2 className="mb-1 font-display text-xl font-semibold">Check existing markup</h2>
         <p className="mb-3 text-sm text-ink-soft">Paste JSON-LD (with or without the script tag) from any page to check it.</p>
         <div className="grid gap-4 lg:grid-cols-2">
           <textarea className="input min-h-48 font-mono text-xs" value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder='<script type="application/ld+json">{ ... }</script>' />
