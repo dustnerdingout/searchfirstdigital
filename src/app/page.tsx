@@ -116,7 +116,11 @@ export default async function Home() {
 
       <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-sm text-muted">
         <Logo size={26} />
-        <p>© {new Date().getFullYear()} Search First Digital</p>
+        <div className="flex items-center gap-5">
+          <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+          <Link href="/terms" className="hover:text-ink">Terms</Link>
+          <p>© {new Date().getFullYear()} Search First Digital</p>
+        </div>
       </footer>
     </div>
   );

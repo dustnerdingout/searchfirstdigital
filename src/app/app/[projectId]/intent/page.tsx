@@ -5,6 +5,9 @@ import { PageHeader, fmt } from "@/components/ui";
 import { loadProject } from "../data";
 import { IntentForm } from "./IntentForm";
 
+// Server actions on this page (crawls, Google pulls, imports) can run long.
+export const maxDuration = 300;
+
 export const metadata: Metadata = { title: "Intent map" };
 
 export default async function IntentIndex({ params }: PageProps<"/app/[projectId]/intent">) {

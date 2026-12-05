@@ -6,6 +6,9 @@ import { SubmitButton } from "@/components/SubmitButton";
 import { startAuditAction } from "../actions";
 import { loadProject } from "../data";
 
+// Server actions on this page (crawls, Google pulls, imports) can run long.
+export const maxDuration = 300;
+
 export const metadata: Metadata = { title: "Site audit" };
 
 export default async function AuditIndex({ params }: PageProps<"/app/[projectId]/audit">) {

@@ -8,6 +8,9 @@ import { deleteImportAction } from "../actions";
 import { loadProject, loadQueryIntel } from "../data";
 import { ImportForm } from "./ImportForm";
 
+// Server actions on this page (crawls, Google pulls, imports) can run long.
+export const maxDuration = 300;
+
 export const metadata: Metadata = { title: "Query intelligence" };
 
 const FILTERS = [

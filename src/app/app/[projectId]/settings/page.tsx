@@ -8,6 +8,9 @@ import { deleteProjectAction, disconnectGoogleAction, setGooglePropertiesAction 
 import { loadProject } from "../data";
 import { SyncForm } from "./SyncForm";
 
+// Server actions on this page (crawls, Google pulls, imports) can run long.
+export const maxDuration = 300;
+
 export const metadata: Metadata = { title: "Settings" };
 
 const GOOGLE_MESSAGES: Record<string, { tone: "good" | "bad"; text: string }> = {

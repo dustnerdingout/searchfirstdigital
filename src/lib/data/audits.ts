@@ -43,6 +43,11 @@ export async function runAudit(auditId: string): Promise<void> {
         }
       },
     });
+    // If the start page itself could not be fetched, scoring it would be misleading.
+    const start = result.pages[0];
+    if (result.pages.every((p) => p.status === 0)) {
+      throw new Error(start?.error ? `Could not reach the site: ${start.error}` : "Could not reach the site.");
+    }
     await dbRun(
       "UPDATE audits SET status = 'done', pages_crawled = ?, result_json = ?, finished_at = ? WHERE id = ?",
       [result.pages.length, JSON.stringify(result), nowIso(), auditId],
