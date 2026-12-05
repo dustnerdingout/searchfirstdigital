@@ -9,8 +9,14 @@ export function googleConfigured(): boolean {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 }
 
+/**
+ * Public base URL. APP_URL wins; on Vercel, fall back to the project's production domain
+ * (a system variable Vercel sets) so sitemaps and snippets never point at a local address.
+ */
 export function appUrl(): string {
-  return (process.env.APP_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
+  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = process.env.APP_URL || (vercelDomain ? `https://${vercelDomain}` : "http://127.0.0.1:3000");
+  return url.replace(/\/$/, "");
 }
 
 export function redirectUri(): string {
