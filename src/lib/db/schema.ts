@@ -132,4 +132,51 @@ export const SCHEMA_STATEMENTS: string[] = [
     ref TEXT,
     granted_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS fixes (
+    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    rule TEXT NOT NULL,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL,
+    severity TEXT NOT NULL,
+    status TEXT NOT NULL,
+    pages_first INTEGER NOT NULL,
+    pages_last INTEGER NOT NULL,
+    site_wide INTEGER NOT NULL DEFAULT 0,
+    first_audit_id TEXT,
+    last_audit_id TEXT,
+    note TEXT,
+    updated_at TEXT NOT NULL,
+    verified_at TEXT,
+    PRIMARY KEY (project_id, rule)
+  )`,
+  `CREATE TABLE IF NOT EXISTS branding (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    company TEXT,
+    website TEXT,
+    email TEXT,
+    phone TEXT,
+    color TEXT,
+    logo_data TEXT,
+    updated_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS mention_runs (
+    id TEXT PRIMARY KEY,
+    project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    status TEXT NOT NULL,
+    brand TEXT NOT NULL,
+    prompts_json TEXT NOT NULL,
+    result_json TEXT,
+    error TEXT,
+    created_at TEXT NOT NULL,
+    finished_at TEXT
+  )`,
+  `CREATE INDEX IF NOT EXISTS mention_runs_project_idx ON mention_runs(project_id, created_at)`,
+  `CREATE TABLE IF NOT EXISTS ai_keys (
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    provider TEXT NOT NULL,
+    key_enc TEXT NOT NULL,
+    hint TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, provider)
+  )`,
 ];

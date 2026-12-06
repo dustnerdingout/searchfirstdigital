@@ -18,6 +18,7 @@ const PROVIDERS: [string, string, string][] = [
   ["Resend", "Sends account email", "Your email address and the message, such as a password reset link"],
   ["Stripe", "Processes payments (once paid plans open)", "Your name, email and payment details"],
   ["Google", "Search Console, Analytics and PageSpeed Insights", "Only what you connect, plus public page addresses we test for speed"],
+  ["OpenAI, Google Gemini and Perplexity", "Answer AI mention checks, only if you add your own API key", "The questions and business names you enter, sent under your own account with that provider"],
 ];
 
 export default function PrivacyPage() {
@@ -41,6 +42,13 @@ export default function PrivacyPage() {
         <li>
           <strong>Google data you connect:</strong> if you connect Google, we store an encrypted access token and read Search
           Console query and page data and GA4 landing page sessions, conversions and revenue for the property you choose.
+        </li>
+        <li>
+          <strong>AI API keys you add:</strong> if you add your own OpenAI, Google Gemini or Perplexity API key, we store it
+          encrypted and use it only to run AI mention checks you start. We never show it again after you save it.
+        </li>
+        <li>
+          <strong>Report branding:</strong> the company name, contact details and logo you add for PDF reports.
         </li>
         <li>
           <strong>Lead events from your site:</strong> see the tracking snippet section below.

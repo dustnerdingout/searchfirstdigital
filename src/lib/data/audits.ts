@@ -1,3 +1,4 @@
+import { syncFixes } from "@/lib/data/fixes";
 import { refundFailedAudit } from "@/lib/billing/credits";
 import { dbAll, dbGet, dbRun, newId, nowIso } from "@/lib/db/client";
 import { crawlSite } from "@/lib/audit/crawler";
@@ -56,6 +57,7 @@ export async function runAudit(auditId: string): Promise<void> {
       "UPDATE audits SET status = 'done', pages_crawled = ?, result_json = ?, finished_at = ? WHERE id = ?",
       [result.pages.length, JSON.stringify(result), nowIso(), auditId],
     );
+    await syncFixes(audit.project_id, auditId, result.issues).catch((e) => console.error("[fixes] sync failed", auditId, e));
   } catch (error) {
     await dbRun("UPDATE audits SET status = 'failed', error = ?, finished_at = ? WHERE id = ?", [
       error instanceof Error ? error.message : String(error),

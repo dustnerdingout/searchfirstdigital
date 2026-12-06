@@ -68,7 +68,16 @@ export default async function AuditDetail({ params, searchParams }: PageProps<"/
 
   return (
     <>
-      <PageHeader eyebrow={`Audit · ${fmt.date(audit.created_at)}`} title={r.startUrl}>
+      <PageHeader
+        eyebrow={`Audit · ${fmt.date(audit.created_at)}`}
+        title={r.startUrl}
+        actions={
+          <>
+            <Link href={`/app/${project.id}/fixes`} className="btn-ghost">Track fixes</Link>
+            <a href={`${base}/pdf`} className="btn-dark">Download PDF</a>
+          </>
+        }
+      >
         {r.stats.pagesCrawled} pages crawled. Scores weigh issue severity by how many pages each one touches.
       </PageHeader>
 

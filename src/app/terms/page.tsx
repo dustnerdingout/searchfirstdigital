@@ -102,6 +102,12 @@ export default function TermsPage() {
         too.
       </p>
 
+      <p>
+        AI mention checks run on API keys you add from OpenAI, Google or Perplexity. Those providers bill you directly under
+        their own terms, and we aren&apos;t responsible for their charges, limits or answers. We only use your keys for checks you
+        start. You can remove a key at any time.
+      </p>
+
       <h2>11. Availability and changes</h2>
       <p>
         We work to keep the service running but can&apos;t promise it will never be interrupted. We may update features or these

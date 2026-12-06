@@ -17,6 +17,8 @@ const FREE = [
   "Query intel and the revenue tab",
   "Lead tracking snippet",
   "Schema builder",
+  "Fix tracker",
+  "AI mention checks on your own API keys",
 ];
 
 const PACKS: { name: string; price: number; credits: number; note: string }[] = [
@@ -30,6 +32,7 @@ const LIFETIME = [
   "Unlimited audits, up to 300 pages each",
   "Unlimited intent maps",
   "Everything in Free",
+  "White label PDF reports",
   "Every future feature",
 ];
 

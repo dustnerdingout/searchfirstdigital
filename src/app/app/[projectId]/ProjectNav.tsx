@@ -7,6 +7,8 @@ const TABS = [
   { href: "", label: "Overview" },
   { href: "/intent", label: "Intent map" },
   { href: "/audit", label: "Site audit" },
+  { href: "/fixes", label: "Fixes" },
+  { href: "/ai-mentions", label: "AI mentions" },
   { href: "/schema", label: "Schema" },
   { href: "/queries", label: "Query intel" },
   { href: "/attribution", label: "Revenue" },

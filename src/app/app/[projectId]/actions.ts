@@ -7,6 +7,8 @@ import { requireUser } from "@/lib/auth/session";
 import { deleteProject, getOwnedProject, updateProject } from "@/lib/data/projects";
 import { domainExists } from "@/lib/util/domain-check";
 import { createAudit, runAudit } from "@/lib/data/audits";
+import { setFixStatus, type FixStatus } from "@/lib/data/fixes";
+import { MAX_QUESTIONS, createMentionRun, deleteMentionRun, listKeys, runMentions } from "@/lib/data/mentions";
 import { authorizeAudit, authorizeIntentMap, recordAuditCharge, recordIntentMapCharge } from "@/lib/billing/credits";
 import {
   deleteGoogleConnection,
@@ -209,4 +211,34 @@ export async function deleteProjectAction(projectId: string, form: FormData) {
   }
   await deleteProject(user.id, project.id);
   redirect("/app");
+}
+
+// ── Fix tracker ────────────────────────────────────────────────────────────
+export async function setFixStatusAction(projectId: string, rule: string, status: string) {
+  const { project } = await owned(projectId);
+  await setFixStatus(project.id, rule, status as FixStatus);
+  revalidatePath(`/app/${project.id}/fixes`);
+}
+
+// ── AI mentions ────────────────────────────────────────────────────────────
+export async function startMentionRunAction(projectId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { user, project } = await owned(projectId);
+  const brand = lines(form.get("brand")).slice(0, 5);
+  const questions = String(form.get("questions") ?? "")
+    .split("\n")
+    .map((q) => q.trim())
+    .filter((q) => q.length > 3);
+  if (brand.length === 0) return { error: "Add your business name so we can spot it in answers." };
+  if (questions.length === 0) return { error: "Add at least one question, one per line." };
+  if (questions.length > MAX_QUESTIONS) return { error: `Up to ${MAX_QUESTIONS} questions per check.` };
+  if ((await listKeys(user.id)).length === 0) return { error: "Add an AI API key in your account first." };
+  const runId = await createMentionRun(project.id, brand, questions);
+  after(() => runMentions(runId, user.id, project.domain));
+  redirect(`/app/${project.id}/ai-mentions/${runId}`);
+}
+
+export async function deleteMentionRunAction(projectId: string, runId: string) {
+  const { project } = await owned(projectId);
+  await deleteMentionRun(project.id, runId);
+  redirect(`/app/${project.id}/ai-mentions`);
 }

@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Native and server-only drivers stay out of the bundle.
-  serverExternalPackages: ["better-sqlite3", "pg"],
+  serverExternalPackages: ["better-sqlite3", "pg", "@react-pdf/renderer"],
   poweredByHeader: false,
   async headers() {
     return [

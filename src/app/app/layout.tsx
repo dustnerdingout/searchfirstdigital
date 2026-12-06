@@ -12,6 +12,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <Logo href="/app" size={30} />
           <div className="flex items-center gap-4 text-sm">
             <span className="hidden text-ink-soft sm:inline">{user.name || user.email}</span>
+            <Link href="/app/account" className="text-ink-soft hover:text-ink">Account</Link>
             <Link href="/app/billing" className="text-ink-soft hover:text-ink">Billing</Link>
             <form action={logoutAction}>
               <button className="text-ink-soft hover:text-ink">Log out</button>

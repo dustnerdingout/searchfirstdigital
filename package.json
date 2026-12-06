@@ -13,6 +13,7 @@
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
+    "@react-pdf/renderer": "^4.9.2",
     "better-sqlite3": "^13.0.3",
     "cheerio": "^1.2.0",
     "fast-xml-parser": "^5.10.1",
