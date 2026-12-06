@@ -17,9 +17,9 @@ import { dbAll, dbGet, dbRun, newId, nowIso } from "@/lib/db/client";
 export const LIMITS = { freeSites: 1, freeAuditsPerMonth: 1, freeAuditPages: 50, freeMapsPerMonth: 3, maxPages: 300, mapsPerCredit: 5 };
 
 export const CREDIT_PACKS = [
-  { id: "starter", name: "Starter", price: 9, credits: 3, note: "3 full audits, $3.00 each" },
-  { id: "standard", name: "Standard", price: 25, credits: 10, note: "10 full audits, $2.50 each" },
-  { id: "big", name: "Big", price: 59, credits: 30, note: "30 full audits, $1.97 each" },
+  { id: "starter", name: "Starter", price: 9, credits: 3, note: "3 full audits" },
+  { id: "standard", name: "Standard", price: 25, credits: 10, note: "10 full audits" },
+  { id: "big", name: "Big", price: 59, credits: 30, note: "30 full audits" },
 ] as const;
 
 export const FOUNDER = { price: 49, spots: 100 };
