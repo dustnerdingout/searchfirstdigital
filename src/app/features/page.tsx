@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteCta, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { currentUser } from "@/lib/auth/session";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Features",
   description:
     "Intent mapping, a technical and AI readiness audit, a schema builder, cross channel query intelligence and revenue attribution, all from the same data.",
-};
+  path: "/features",
+});
 
 const SECTIONS = [
   { id: "intent-map", label: "Intent map" },
@@ -18,11 +19,10 @@ const SECTIONS = [
   { id: "revenue", label: "Revenue" },
 ];
 
-export default async function FeaturesPage() {
-  const user = await currentUser();
+export default function FeaturesPage() {
   return (
     <div className="flex flex-1 flex-col">
-      <SiteHeader signedIn={Boolean(user)} active="/features" />
+      <SiteHeader active="/features" />
 
       <main className="flex-1">
         <section className="px-5 pt-20 pb-12 text-center sm:pt-28">
@@ -160,7 +160,7 @@ export default async function FeaturesPage() {
           </div>
         </section>
 
-        <SiteCta signedIn={Boolean(user)} title="See it on your own site." body="Add your site, run the audit and build your first intent map. It's free to start." />
+        <SiteCta title="See it on your own site." body="Add your site, run the audit and build your first intent map. It's free to start." />
       </main>
 
       <SiteFooter />

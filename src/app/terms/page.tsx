@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { LegalPage, supportEmail } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Terms of service" };
+export const metadata: Metadata = pageMeta({
+  title: "Terms of service",
+  description: "The terms that apply when you create a Search First Digital account and use the workspace, crawler and tracking snippet.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   const email = supportEmail();

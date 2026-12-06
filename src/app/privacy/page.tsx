@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { LegalPage, supportEmail } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Privacy policy" };
+export const metadata: Metadata = pageMeta({
+  title: "Privacy policy",
+  description: "How Search First Digital collects, uses and protects your account data, Google data and the leads recorded by the tracking snippet.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   const email = supportEmail();

@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth/session";
 import { AuthForm } from "../AuthForm";
 
-export const metadata: Metadata = { title: "Log in" };
+export const metadata: Metadata = pageMeta({
+  title: "Log in",
+  description: "Log in to your Search First Digital workspace.",
+  path: "/login",
+  index: false,
+});
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   if (await currentUser()) redirect("/app");

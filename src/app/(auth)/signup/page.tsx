@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth/session";
 import { AuthForm } from "../AuthForm";
 
-export const metadata: Metadata = { title: "Create account" };
+export const metadata: Metadata = pageMeta({
+  title: "Create account",
+  description: "Create a free Search First Digital account.",
+  path: "/signup",
+  index: false,
+});
 
 export default async function SignupPage() {
   if (await currentUser()) redirect("/app");

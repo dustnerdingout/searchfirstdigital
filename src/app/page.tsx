@@ -1,6 +1,15 @@
 import Link from "next/link";
 import { SiteCta, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { currentUser } from "@/lib/auth/session";
+import type { Metadata } from "next";
+import { appUrl } from "@/lib/google/oauth";
+import { pageMeta, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+
+export const metadata: Metadata = pageMeta({
+  title: "Search First Digital: SEO and AI Search Audit Tool",
+  description: SITE_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 const FEATURES = [
   {
@@ -35,12 +44,23 @@ const STEPS = [
   ["Prove it", "Install the lead snippet. Within a week you see which queries, pages and AI answers turn into real leads."],
 ];
 
-export default async function Home() {
-  const user = await currentUser();
-  const cta = user ? { href: "/app", label: "Open workspace" } : { href: "/signup", label: "Audit your site free" };
+export default function Home() {
+  const cta = { href: "/signup", label: "Audit your site free" };
+  const appJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: SITE_NAME,
+    url: appUrl(),
+    description: SITE_DESCRIPTION,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free account" },
+    publisher: { "@id": `${appUrl()}/#organization` },
+  };
   return (
     <div className="flex flex-1 flex-col">
-      <SiteHeader signedIn={Boolean(user)} />
+      <SiteHeader />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd) }} />
 
       <main className="flex-1">
         {/* Hero */}
@@ -116,7 +136,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <SiteCta signedIn={Boolean(user)} />
+        <SiteCta />
       </main>
 
       <SiteFooter />

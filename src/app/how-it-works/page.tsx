@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteCta, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { currentUser } from "@/lib/auth/session";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "How it works",
   description:
     "Connect Google or upload CSV exports, run the audit and intent map, then install a small snippet to see which queries and AI answers turn into leads.",
-};
+  path: "/how-it-works",
+});
 
 const FAQ: [string, string][] = [
   [
@@ -37,8 +38,7 @@ const FAQ: [string, string][] = [
   ],
 ];
 
-export default async function HowItWorksPage() {
-  const user = await currentUser();
+export default function HowItWorksPage() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -46,7 +46,7 @@ export default async function HowItWorksPage() {
   };
   return (
     <div className="flex flex-1 flex-col">
-      <SiteHeader signedIn={Boolean(user)} active="/how-it-works" />
+      <SiteHeader active="/how-it-works" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <main className="flex-1">
@@ -155,7 +155,7 @@ export default async function HowItWorksPage() {
           </div>
         </section>
 
-        <SiteCta signedIn={Boolean(user)} title="Start with step one." body="Create a free account, add your site and connect your data." />
+        <SiteCta title="Start with step one." body="Create a free account, add your site and connect your data." />
       </main>
 
       <SiteFooter />
