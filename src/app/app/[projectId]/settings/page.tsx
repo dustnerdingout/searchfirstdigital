@@ -1,6 +1,7 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { getGoogleConnection } from "@/lib/data/insights";
-import { accessTokenFor, googleConfigured, redirectUri } from "@/lib/google/oauth";
+import { accessTokenFor, googleConfigured } from "@/lib/google/oauth";
 import { listGa4Properties, listGscSites } from "@/lib/google/data";
 import { Badge, Notice, PageHeader, fmt } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
@@ -63,9 +64,8 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
 
         {!googleConfigured() ? (
           <Notice>
-            Google sign in isn&apos;t set up on this server yet. Add <code className="font-mono">GOOGLE_CLIENT_ID</code> and{" "}
-            <code className="font-mono">GOOGLE_CLIENT_SECRET</code> with the redirect URI <code className="font-mono">{redirectUri()}</code>. Until
-            then, use CSV imports on the Query intel page.
+            Connecting Google is coming soon. For now, export your Search Console or GA4 data as a CSV and upload it on the{" "}
+            <Link href={`/app/${project.id}/queries`} className="font-medium text-orange-deep underline underline-offset-2">Query intel</Link> page.
           </Notice>
         ) : !conn ? (
           <a className="btn-dark" href={`/api/google/connect?project=${project.id}`}>Connect Google</a>
