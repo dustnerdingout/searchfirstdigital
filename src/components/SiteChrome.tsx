@@ -4,6 +4,7 @@ import { Logo } from "@/components/Logo";
 const NAV = [
   ["Features", "/features"],
   ["How it works", "/how-it-works"],
+  ["Pricing", "/pricing"],
 ] as const;
 
 /** Marketing header shared by the homepage, feature pages and legal pages. */
@@ -39,7 +40,7 @@ export function SiteHeader({ signedIn = false, active }: { signedIn?: boolean; a
 
 export function SiteFooter() {
   const cols: [string, [string, string][]][] = [
-    ["Product", [["Features", "/features"], ["How it works", "/how-it-works"], ["Start free", "/signup"], ["Log in", "/login"]]],
+    ["Product", [["Features", "/features"], ["How it works", "/how-it-works"], ["Pricing", "/pricing"], ["Start free", "/signup"], ["Log in", "/login"]]],
     ["Legal", [["Privacy", "/privacy"], ["Terms", "/terms"]]],
   ];
   return (

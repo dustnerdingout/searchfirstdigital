@@ -14,6 +14,7 @@ export function GET() {
 
 - [Features](${base}/features): Intent map, site audit, schema builder, query intel and revenue attribution, with what each one checks and produces.
 - [How it works](${base}/how-it-works): The three steps (connect, diagnose, prove it) and answers to common questions.
+- [Pricing](${base}/pricing): Free plan, pay as you go audit credits from $9 that never expire, and a one time $49 founder deal for the first 100 users. No monthly fees. Free and unlimited during the beta.
 - [Home](${base}/): Overview of the product.
 
 ## Key facts
