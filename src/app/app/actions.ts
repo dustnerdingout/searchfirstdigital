@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/session";
 import { createProject } from "@/lib/data/projects";
+import { authorizeNewSite } from "@/lib/billing/credits";
 import { domainExists } from "@/lib/util/domain-check";
 import { bareHost, toStartUrl } from "@/lib/util/url";
 
@@ -12,6 +13,8 @@ export async function createProjectAction(_prev: FormState, form: FormData): Pro
   const user = await requireUser();
   let id: string;
   try {
+    const allowed = await authorizeNewSite(user.id);
+    if (!allowed.ok) return { error: allowed.error };
     const host = bareHost(toStartUrl(String(form.get("domain") ?? "")));
     if (!(await domainExists(host))) {
       return { error: `We couldn't find ${host}. Check the spelling and make sure the site is live.` };

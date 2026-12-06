@@ -115,4 +115,21 @@ export const SCHEMA_STATEMENTS: string[] = [
     created_at TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS password_resets_user_idx ON password_resets(user_id)`,
+  `CREATE TABLE IF NOT EXISTS credit_ledger (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    delta INTEGER NOT NULL,
+    reason TEXT NOT NULL,
+    ref TEXT,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS credit_ledger_user_idx ON credit_ledger(user_id, kind)`,
+  `CREATE INDEX IF NOT EXISTS credit_ledger_ref_idx ON credit_ledger(ref)`,
+  `CREATE TABLE IF NOT EXISTS user_plans (
+    user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    plan TEXT NOT NULL,
+    ref TEXT,
+    granted_at TEXT NOT NULL
+  )`,
 ];

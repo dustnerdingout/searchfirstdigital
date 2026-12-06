@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/auth/session";
 import { deleteProject, getOwnedProject, updateProject } from "@/lib/data/projects";
 import { domainExists } from "@/lib/util/domain-check";
 import { createAudit, runAudit } from "@/lib/data/audits";
+import { authorizeAudit, authorizeIntentMap, recordAuditCharge, recordIntentMapCharge } from "@/lib/billing/credits";
 import {
   deleteGoogleConnection,
   deleteImport,
@@ -37,11 +38,18 @@ async function owned(projectId: string) {
 const message = (error: unknown, fallback: string) => (error instanceof Error ? error.message : fallback);
 
 // ── Pillar 2: audit ────────────────────────────────────────────────────────
-export async function startAuditAction(projectId: string, form: FormData) {
-  const { project } = await owned(projectId);
-  const maxPages = Math.max(5, Math.min(Number(form.get("maxPages")) || 50, 300));
-  const startUrl = toStartUrl(String(form.get("startUrl") || project.domain));
-  const auditId = await createAudit(project.id, startUrl, maxPages);
+export async function startAuditAction(projectId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { user, project } = await owned(projectId);
+  const decision = await authorizeAudit(user.id, Number(form.get("maxPages")) || 50);
+  if (!decision.ok) return { error: decision.error };
+  let auditId: string;
+  try {
+    const startUrl = toStartUrl(String(form.get("startUrl") || project.domain));
+    auditId = await createAudit(project.id, startUrl, decision.maxPages);
+    await recordAuditCharge(user.id, auditId, decision.charge);
+  } catch (error) {
+    return { error: message(error, "Could not start the audit. Try again.") };
+  }
   after(() => runAudit(auditId));
   redirect(`/app/${project.id}/audit/${auditId}`);
 }
@@ -54,9 +62,11 @@ const lines = (v: FormDataEntryValue | null) =>
     .filter(Boolean);
 
 export async function buildIntentMapAction(projectId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
-  const { project } = await owned(projectId);
+  const { user, project } = await owned(projectId);
   const seed = String(form.get("seed") ?? "").trim();
   if (seed.length < 2) return { error: "Enter the main service or topic, e.g. “water heater repair”." };
+  const decision = await authorizeIntentMap(user.id);
+  if (!decision.ok) return { error: decision.error };
 
   // Search Console demand, merged by query, keeps the map grounded in what the site already earns.
   const gsc = new Map<string, { query: string; impressions: number; clicks: number; position: number | null }>();
@@ -76,6 +86,7 @@ export async function buildIntentMapAction(projectId: string, _prev: ActionState
       deep: form.get("deep") === "on",
     });
     id = await saveIntentMap(project.id, map);
+    await recordIntentMapCharge(user.id, id, decision.charge);
   } catch (error) {
     return { error: message(error, "Could not build the map. Try again.") };
   }

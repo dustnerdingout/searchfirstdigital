@@ -4,6 +4,7 @@ import { listIntentMaps, queryRows } from "@/lib/data/insights";
 import { PageHeader, fmt } from "@/components/ui";
 import { loadProject } from "../data";
 import { IntentForm } from "./IntentForm";
+import { UsageHint } from "@/components/UsageHint";
 
 // Server actions on this page (crawls, Google pulls, imports) can run long.
 export const maxDuration = 300;
@@ -22,7 +23,7 @@ export default async function IntentIndex({ params }: PageProps<"/app/[projectId
         suggestions, sort every query by intent, group them into page sized clusters and lay out the URLs and navigation.
       </PageHeader>
 
-      <IntentForm projectId={project.id} hasGsc={gsc.length > 0} />
+      <IntentForm projectId={project.id} hasGsc={gsc.length > 0} hint={<UsageHint userId={project.user_id} kind="map" />} />
 
       {maps.length > 0 && (
         <section className="mt-10">

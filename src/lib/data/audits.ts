@@ -1,3 +1,4 @@
+import { refundFailedAudit } from "@/lib/billing/credits";
 import { dbAll, dbGet, dbRun, newId, nowIso } from "@/lib/db/client";
 import { crawlSite } from "@/lib/audit/crawler";
 import type { AuditResult } from "@/lib/audit/types";
@@ -60,7 +61,8 @@ export async function runAudit(auditId: string): Promise<void> {
       error instanceof Error ? error.message : String(error),
       nowIso(),
       auditId,
-    ]);
+    ]);    // A failed audit shouldn't cost anything.
+    await refundFailedAudit(auditId).catch((e) => console.error("[billing] refund failed", auditId, e));
   }
 }
 
@@ -89,8 +91,14 @@ export async function latestAudit(projectId: string) {
 /** Mark audits stuck in running/queued for over 15 minutes as failed (e.g. the server restarted). */
 export async function expireStaleAudits(projectId: string): Promise<void> {
   const cutoff = new Date(Date.now() - 15 * 60_000).toISOString();
+  const stale = await dbAll<{ id: string }>(
+    "SELECT id FROM audits WHERE project_id = ? AND status IN ('queued', 'running') AND created_at < ?",
+    [projectId, cutoff],
+  );
+  if (stale.length === 0) return;
   await dbRun(
     "UPDATE audits SET status = 'failed', error = 'Audit stopped before finishing. Run it again.' WHERE project_id = ? AND status IN ('queued', 'running') AND created_at < ?",
     [projectId, cutoff],
   );
+  for (const { id } of stale) await refundFailedAudit(id);
 }

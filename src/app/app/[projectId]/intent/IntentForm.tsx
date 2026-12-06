@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { buildIntentMapAction, type ActionState } from "../actions";
 
-export function IntentForm({ projectId, hasGsc }: { projectId: string; hasGsc: boolean }) {
+export function IntentForm({ projectId, hasGsc, hint }: { projectId: string; hasGsc: boolean; hint?: React.ReactNode }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(buildIntentMapAction.bind(null, projectId), {});
   return (
     <form action={action} className="card grid gap-4 p-5 md:grid-cols-2">
@@ -36,6 +36,7 @@ export function IntentForm({ projectId, hasGsc }: { projectId: string; hasGsc: b
         <button className="btn-primary" disabled={pending}>{pending ? "Pulling live searches…" : "Build intent map"}</button>
       </div>
       {state.error && <p role="alert" className="text-sm text-bad md:col-span-2">{state.error}</p>}
+      {hint ? <p className="text-sm text-muted md:col-span-2">{hint}</p> : null}
     </form>
   );
 }
