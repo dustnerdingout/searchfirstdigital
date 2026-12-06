@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { dbGet } from "@/lib/db/client";
 import { googleConfigured } from "@/lib/google/oauth";
+import { emailConfigured } from "@/lib/email/send";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,7 @@ export async function GET() {
     google: googleConfigured(),
     pageSpeedKey: Boolean(process.env.PAGESPEED_API_KEY),
     supportEmail: Boolean(process.env.SUPPORT_EMAIL),
+    email: emailConfigured(),
   };
   try {
     await dbGet("SELECT 1 AS ok");

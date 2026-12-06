@@ -20,7 +20,14 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
         <input className="input" id="email" name="email" type="email" required autoComplete="email" defaultValue={state.email} />
       </div>
       <div>
-        <label className="label" htmlFor="password">Password</label>
+        <div className="flex items-baseline justify-between">
+          <label className="label" htmlFor="password">Password</label>
+          {mode === "login" && (
+            <Link href="/forgot-password" className="text-sm text-ink-soft hover:text-ink">
+              Forgot password?
+            </Link>
+          )}
+        </div>
         <input
           className="input"
           id="password"

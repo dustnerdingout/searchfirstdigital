@@ -48,3 +48,8 @@ test("session tokens are signed and expire", () => {
   assert.equal(decodeSession(token + "x", 2_000), null);
   assert.equal(decodeSession(token, 1_000 + 31 * 86_400_000), null);
 });
+
+test("sessions carry a password stamp", () => {
+  const token = encodeSession("user-1", 1_000, "stamp-a");
+  assert.equal(decodeSession(token, 2_000), "user-1");
+});
