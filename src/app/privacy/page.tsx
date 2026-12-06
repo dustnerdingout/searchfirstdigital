@@ -24,7 +24,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy policy" updated={LEGAL.updated}>
       <p>
-        Search First Digital is operated by {LEGAL.entity} (&quot;we&quot;, &quot;us&quot;). It is an SEO workspace for website
+        Search First Digital is a DBA of {LEGAL.entity} (&quot;we&quot;, &quot;us&quot;). It is an SEO workspace for website
         owners and the people who manage their sites. This policy explains what we collect, why, and the choices you have.
       </p>
 

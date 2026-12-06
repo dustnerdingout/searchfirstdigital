@@ -16,7 +16,7 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms of service" updated={LEGAL.updated}>
       <p>
-        Search First Digital is operated by {LEGAL.entity} (&quot;we&quot;, &quot;us&quot;). These terms apply when you create an
+        Search First Digital is a DBA of {LEGAL.entity} (&quot;we&quot;, &quot;us&quot;). These terms apply when you create an
         account or use the service. By creating an account, you agree to them.
       </p>
 

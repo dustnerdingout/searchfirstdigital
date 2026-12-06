@@ -52,10 +52,10 @@ export function organizationJsonLd() {
 
 /** Legal details used by the terms, privacy and refund pages. */
 export const LEGAL = {
-  /** The registered business that operates Search First Digital as a DBA. */
-  entity: "[COMPANY NAME]",
+  /** The registered business that does business as Search First Digital. */
+  entity: "NovaScope.io",
   /** State whose laws govern the terms. */
-  state: "[STATE]",
+  state: "Texas",
   contactEmail: "hello@searchfirstdigital.com",
   updated: "December 2026",
   refundDays: 14,
