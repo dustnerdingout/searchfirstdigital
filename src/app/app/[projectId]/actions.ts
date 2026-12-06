@@ -4,7 +4,8 @@ import { after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth/session";
-import { deleteProject, getOwnedProject } from "@/lib/data/projects";
+import { deleteProject, getOwnedProject, updateProject } from "@/lib/data/projects";
+import { domainExists } from "@/lib/util/domain-check";
 import { createAudit, runAudit } from "@/lib/data/audits";
 import {
   deleteGoogleConnection,
@@ -23,7 +24,7 @@ import { IMPORT_KINDS, parseImport, type ImportKind } from "@/lib/queries/csv";
 import { accessTokenFor } from "@/lib/google/oauth";
 import { fetchGa4Rows, fetchGscRows } from "@/lib/google/data";
 import { validateJsonLdText } from "@/lib/schema/validate";
-import { toStartUrl } from "@/lib/util/url";
+import { bareHost, toStartUrl } from "@/lib/util/url";
 
 export type ActionState = { error?: string; ok?: string };
 
@@ -169,6 +170,25 @@ export async function disconnectGoogleAction(projectId: string) {
   const { project } = await owned(projectId);
   await deleteGoogleConnection(project.id);
   revalidatePath(`/app/${project.id}/settings`);
+}
+
+export async function updateSiteAction(projectId: string, _prev: ActionState, form: FormData): Promise<ActionState> {
+  const { user, project } = await owned(projectId);
+  const raw = String(form.get("domain") ?? "").trim();
+  if (!raw) return { error: "Enter the site's domain." };
+  let host: string;
+  try {
+    host = bareHost(toStartUrl(raw));
+  } catch {
+    return { error: "That doesn't look like a website address." };
+  }
+  if (host !== project.domain && !(await domainExists(host))) {
+    return { error: `We couldn't find ${host}. Check the spelling and make sure the site is live.` };
+  }
+  const updated = await updateProject(user.id, project.id, { name: String(form.get("name") ?? ""), domain: host });
+  revalidatePath(`/app/${project.id}`, "layout");
+  revalidatePath("/app");
+  return { ok: host === project.domain ? "Saved." : `Saved. This site now uses ${updated.domain}.` };
 }
 
 export async function deleteProjectAction(projectId: string, form: FormData) {

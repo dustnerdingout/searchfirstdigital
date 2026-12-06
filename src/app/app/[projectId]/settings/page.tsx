@@ -7,6 +7,7 @@ import { SubmitButton } from "@/components/SubmitButton";
 import { deleteProjectAction, disconnectGoogleAction, setGooglePropertiesAction } from "../actions";
 import { loadProject } from "../data";
 import { SyncForm } from "./SyncForm";
+import { SiteDetailsForm } from "./SiteDetailsForm";
 
 // Server actions on this page (crawls, Google pulls, imports) can run long.
 export const maxDuration = 300;
@@ -44,6 +45,12 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
     <>
       <PageHeader eyebrow="Settings" title="Connections and settings" />
       {banner && <div className="mb-6"><Notice tone={banner.tone}>{banner.text}</Notice></div>}
+
+      <section className="card mb-6 p-5">
+        <h2 className="font-display text-lg font-semibold">Site details</h2>
+        <p className="mb-4 text-sm text-ink-soft">Fix a misspelled domain or rename the site. Past audits, maps, imports and leads stay as they are.</p>
+        <SiteDetailsForm projectId={project.id} name={project.name} domain={project.domain} />
+      </section>
 
       <section className="card mb-6 p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -95,7 +102,7 @@ export default async function SettingsPage({ params, searchParams }: PageProps<"
       <section className="card mb-6 p-5">
         <h2 className="font-display text-lg font-semibold">Lead tracking key</h2>
         <p className="mb-2 text-sm text-ink-soft">Used by the tracking snippet on the Revenue page. Anyone with the snippet can post leads, so it is not a secret, but it only accepts leads.</p>
-        <code className="rounded bg-cream px-2 py-1 font-mono text-sm">{project.lead_key}</code>
+        <code className="rounded bg-mist px-2 py-1 font-mono text-sm">{project.lead_key}</code>
       </section>
 
       <section className="card border-bad/40 p-5">

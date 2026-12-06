@@ -187,7 +187,7 @@ function IssueCard({ issue }: { issue: Issue }) {
           <p><strong>Why it matters:</strong> <span className="text-ink-soft">{issue.why}</span></p>
           <p><strong>Fix:</strong> <span className="text-ink-soft">{issue.fix}</span></p>
           {issue.pages.length > 0 && (
-            <ul className="max-h-48 overflow-auto rounded-lg bg-cream p-3 font-mono text-xs">
+            <ul className="max-h-48 overflow-auto rounded-lg bg-mist p-3 font-mono text-xs">
               {issue.pages.slice(0, 50).map((p) => (
                 <li key={p} className="truncate">{p}</li>
               ))}

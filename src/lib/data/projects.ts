@@ -45,6 +45,15 @@ export async function getOwnedProject(userId: string, projectId: string): Promis
   return project;
 }
 
+/** Rename a site or fix its domain. Audits, maps, imports and leads stay attached. */
+export async function updateProject(userId: string, projectId: string, input: { name?: string; domain: string }): Promise<Project> {
+  const project = await getOwnedProject(userId, projectId);
+  const domain = bareHost(toStartUrl(input.domain));
+  const name = input.name?.trim() || (project.name === project.domain ? domain : project.name);
+  await dbRun("UPDATE projects SET name = ?, domain = ? WHERE id = ? AND user_id = ?", [name, domain, project.id, userId]);
+  return { ...project, name, domain };
+}
+
 export async function getProjectByLeadKey(leadKey: string): Promise<Project | undefined> {
   return dbGet<Project>("SELECT * FROM projects WHERE lead_key = ?", [leadKey]);
 }

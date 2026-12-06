@@ -43,7 +43,7 @@ export default async function SchemaPage({ params }: PageProps<"/app/[projectId]
                   <span className="text-sm text-muted">{fmt.date(d.created_at)}</span>
                 </summary>
                 <div className="border-t border-line p-4">
-                  <pre className="max-h-72 overflow-auto rounded-lg bg-cream p-3 font-mono text-xs">{d.json}</pre>
+                  <pre className="max-h-72 overflow-auto rounded-lg bg-mist p-3 font-mono text-xs">{d.json}</pre>
                   <form action={deleteSchemaAction.bind(null, project.id, d.id)} className="mt-3">
                     <SubmitButton className="btn-ghost" pending="Deleting…">Delete</SubmitButton>
                   </form>
