@@ -4,6 +4,9 @@ import { hashPassword, verifyPassword } from "@/lib/auth/password";
 export type User = { id: string; email: string; name: string | null; created_at: string };
 type UserRow = User & { password_hash: string };
 
+/** A problem with what the person typed. Safe to show on screen, unlike server errors. */
+export class InputError extends Error {}
+
 const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
 export async function getUserById(id: string): Promise<User | undefined> {
@@ -12,10 +15,10 @@ export async function getUserById(id: string): Promise<User | undefined> {
 
 export async function createUser(input: { email: string; password: string; name?: string }): Promise<User> {
   const email = normalizeEmail(input.email);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error("Enter a valid email address.");
-  if (input.password.length < 8) throw new Error("Use a password with at least 8 characters.");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new InputError("Enter a valid email address.");
+  if (input.password.length < 8) throw new InputError("Use a password with at least 8 characters.");
   if (await dbGet("SELECT id FROM users WHERE email = ?", [email])) {
-    throw new Error("An account with that email already exists. Log in instead.");
+    throw new InputError("An account with that email already exists. Log in instead.");
   }
   const user: User = { id: newId(), email, name: input.name?.trim() || null, created_at: nowIso() };
   await dbRun("INSERT INTO users (id, email, name, password_hash, created_at) VALUES (?, ?, ?, ?, ?)", [

@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { authenticate, createUser } from "@/lib/data/users";
+import { authenticate, createUser, InputError } from "@/lib/data/users";
 import { endSession, startSession } from "@/lib/auth/session";
 
 export type AuthState = { error?: string; email?: string };
@@ -30,7 +30,10 @@ export async function signupAction(_prev: AuthState, form: FormData): Promise<Au
     });
     await startSession(user.id);
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Could not create the account.", email };
+    if (error instanceof InputError) return { error: error.message, email };
+    // Server problems (database, configuration) are logged, never shown to visitors.
+    console.error("Signup failed", error);
+    return { error: "We couldn't create your account right now. Please try again in a few minutes.", email };
   }
   redirect("/app?welcome=1");
 }

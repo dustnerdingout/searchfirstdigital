@@ -7,6 +7,8 @@ declare global {
 
 async function connect(): Promise<DbAdapter> {
   const url = process.env.DATABASE_URL;
+  // Vercel's file system is read only, so the local SQLite fallback can never work there.
+  if (!url && process.env.VERCEL) throw new Error("DATABASE_URL is not set for this Vercel environment.");
   const db = url
     ? (await import("./postgres")).createPostgresAdapter(url)
     : await (await import("./sqlite")).createSqliteAdapter();
@@ -15,7 +17,11 @@ async function connect(): Promise<DbAdapter> {
 }
 
 export function getDb(): Promise<DbAdapter> {
-  global.__sfdDb ??= connect();
+  // Don't cache a failed connection, so a fixed setting or a brief outage recovers on the next request.
+  global.__sfdDb ??= connect().catch((error) => {
+    global.__sfdDb = undefined;
+    throw error;
+  });
   return global.__sfdDb;
 }
 
