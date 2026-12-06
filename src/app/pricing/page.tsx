@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteCta, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { pageMeta } from "@/lib/site";
+import { CREDIT_PACKS } from "@/lib/billing/credits";
 
 export const metadata: Metadata = pageMeta({
   title: "Pricing",
@@ -21,11 +22,7 @@ const FREE = [
   "AI mention checks on your own API keys",
 ];
 
-const PACKS: { name: string; price: number; credits: number; note: string }[] = [
-  { name: "Starter", price: 9, credits: 3, note: "A quarterly checkup for one site." },
-  { name: "Standard", price: 25, credits: 10, note: "Regular audits across a few sites." },
-  { name: "Big", price: 59, credits: 30, note: "Freelancers and small agencies." },
-];
+const PACKS = CREDIT_PACKS;
 
 const LIFETIME = [
   "Unlimited sites",
@@ -125,7 +122,7 @@ export default function PricingPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mb-8 text-sm text-ink-soft">1 credit runs a full audit of up to 300 pages, or adds 5 intent maps. Includes everything in Free, on unlimited sites.</p>
+              <p className="mb-8 text-sm text-ink-soft">Each audit covers up to 300 pages. Use credits on as many sites as you want, or swap 1 credit for 5 extra intent maps.</p>
               <span className="btn-ghost mt-auto w-full cursor-default py-3 text-muted hover:border-line">Opens after the beta</span>
             </div>
 

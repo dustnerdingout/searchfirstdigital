@@ -38,7 +38,7 @@ export default async function BillingPage() {
 
       <section className="card mt-8 p-6">
         <h2 className="text-lg font-semibold">Buy credits</h2>
-        <p className="mt-1 text-sm text-ink-soft">One time purchases. Credits never expire and work on all your sites.</p>
+        <p className="mt-1 text-sm text-ink-soft">One time purchases. 1 credit runs one full audit of up to 300 pages. Credits never expire and work on as many sites as you want.</p>
         <ul className="mt-5 divide-y divide-line rounded-2xl border border-line">
           {CREDIT_PACKS.map((p) => (
             <li key={p.id} className="flex items-center justify-between gap-4 px-4 py-3.5">
