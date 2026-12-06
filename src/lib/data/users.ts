@@ -49,9 +49,18 @@ export async function setPassword(userId: string, password: string): Promise<voi
  * A short fingerprint of the stored password hash. Sessions carry it, so changing the
  * password signs out every other device. Null when the user no longer exists.
  */
+const stampOf = (hash: string) => createHash("sha256").update(hash).digest("base64url").slice(0, 12);
+
 export async function passwordStamp(userId: string): Promise<string | null> {
   const row = await dbGet<{ password_hash: string }>("SELECT password_hash FROM users WHERE id = ?", [userId]);
-  return row ? createHash("sha256").update(row.password_hash).digest("base64url").slice(0, 12) : null;
+  return row ? stampOf(row.password_hash) : null;
+}
+
+/** The user and their current password stamp in one query, for checking sessions. */
+export async function getUserWithStamp(userId: string): Promise<{ user: User; stamp: string } | null> {
+  const row = await dbGet<UserRow>("SELECT id, email, name, created_at, password_hash FROM users WHERE id = ?", [userId]);
+  if (!row) return null;
+  return { user: { id: row.id, email: row.email, name: row.name, created_at: row.created_at }, stamp: stampOf(row.password_hash) };
 }
 
 export async function authenticate(email: string, password: string): Promise<User | null> {

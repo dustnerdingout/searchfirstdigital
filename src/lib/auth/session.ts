@@ -1,7 +1,8 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { sign, unsign } from "@/lib/util/secret";
-import { getUserById, passwordStamp, type User } from "@/lib/data/users";
+import { getUserWithStamp, passwordStamp, type User } from "@/lib/data/users";
 
 export const SESSION_COOKIE = "sfd_session";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
@@ -43,13 +44,14 @@ export async function endSession(): Promise<void> {
   (await cookies()).delete(SESSION_COOKIE);
 }
 
-export async function currentUser(): Promise<User | null> {
+/** Cached per request, so the layout and the page share one lookup. */
+export const currentUser = cache(async (): Promise<User | null> => {
   const session = readSession((await cookies()).get(SESSION_COOKIE)?.value);
   if (!session) return null;
   // A password change updates the stamp, which signs out sessions started before it.
-  if ((await passwordStamp(session.uid)) !== session.pw) return null;
-  return (await getUserById(session.uid)) ?? null;
-}
+  const found = await getUserWithStamp(session.uid);
+  return found && found.stamp === session.pw ? found.user : null;
+});
 
 /** Use at the top of every protected page and server action. */
 export async function requireUser(): Promise<User> {

@@ -10,6 +10,7 @@ export async function GET() {
   const checks = {
     database: process.env.DATABASE_URL ? "postgres" : "sqlite",
     databaseOk: false,
+    databaseMs: null as number | null,
     sessionSecret: (process.env.SESSION_SECRET ?? "").length >= 32,
     appUrl: Boolean(process.env.APP_URL),
     google: googleConfigured(),
@@ -19,6 +20,10 @@ export async function GET() {
   };
   try {
     await dbGet("SELECT 1 AS ok");
+    // A second, warm query shows the round trip time between the app server and the database.
+    const start = performance.now();
+    await dbGet("SELECT 1 AS ok");
+    checks.databaseMs = Math.round(performance.now() - start);
     checks.databaseOk = true;
   } catch {
     checks.databaseOk = false;
