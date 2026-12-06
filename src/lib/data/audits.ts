@@ -1,6 +1,8 @@
 import { dbAll, dbGet, dbRun, newId, nowIso } from "@/lib/db/client";
 import { crawlSite } from "@/lib/audit/crawler";
 import type { AuditResult } from "@/lib/audit/types";
+import { friendlyReachError } from "@/lib/util/domain-check";
+import { bareHost } from "@/lib/util/url";
 
 export type AuditStatus = "queued" | "running" | "done" | "failed";
 export type AuditRow = {
@@ -46,7 +48,8 @@ export async function runAudit(auditId: string): Promise<void> {
     // If the start page itself could not be fetched, scoring it would be misleading.
     const start = result.pages[0];
     if (result.pages.every((p) => p.status === 0)) {
-      throw new Error(start?.error ? `Could not reach the site: ${start.error}` : "Could not reach the site.");
+      const host = bareHost(audit.start_url);
+      throw new Error(start?.error ? friendlyReachError(start.error, host) : `We couldn't load ${host}.`);
     }
     await dbRun(
       "UPDATE audits SET status = 'done', pages_crawled = ?, result_json = ?, finished_at = ? WHERE id = ?",
