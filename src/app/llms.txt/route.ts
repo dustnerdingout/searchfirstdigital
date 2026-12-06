@@ -1,4 +1,5 @@
 import { appUrl } from "@/lib/google/oauth";
+import { GUIDES } from "@/lib/guides";
 
 // Read the base URL at request time, like the sitemap.
 export const dynamic = "force-dynamic";
@@ -24,6 +25,10 @@ export function GET() {
 - Schema builder: generates and validates JSON-LD for Organization, LocalBusiness, Service, Product, FAQPage, Article and WebSite.
 - Query intel: merges Search Console, Google Ads, map pack and YouTube search terms, and flags six opportunity types such as paid winners with no organic page.
 - Revenue attribution: splits GA4 organic conversions across the queries behind each landing page, and a tracking snippet labels leads from ChatGPT, Perplexity, Gemini, Copilot and Claude as their own channels.
+
+## Guides
+
+${GUIDES.map((g) => `- [${g.title}](${base}/guides/${g.slug}): ${g.description}`).join("\n")}
 
 ## Accounts
 

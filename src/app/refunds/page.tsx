@@ -60,7 +60,7 @@ export default function RefundsPage() {
       </p>
 
       <h2>How to ask for a refund</h2>
-      <ol className="ml-5 list-decimal space-y-1">
+      <ol>
         <li>Email {mail} from the email address on your account.</li>
         <li>Tell us what you bought and roughly when.</li>
         <li>We reply within 2 business days.</li>

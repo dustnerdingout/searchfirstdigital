@@ -6,6 +6,7 @@ const NAV = [
   ["Features", "/features"],
   ["How it works", "/how-it-works"],
   ["Pricing", "/pricing"],
+  ["Guides", "/guides"],
 ] as const;
 
 /** Marketing header shared by the homepage, feature pages and legal pages. */
@@ -42,12 +43,13 @@ export function SiteHeader({ signedIn = false, active }: { signedIn?: boolean; a
 export function SiteFooter() {
   const cols: [string, [string, string][]][] = [
     ["Product", [["Features", "/features"], ["How it works", "/how-it-works"], ["Pricing", "/pricing"], ["Start free", "/signup"], ["Log in", "/login"]]],
-    ["Company", [["Contact us", `mailto:${LEGAL.contactEmail}`], ["Our crawler", "/bot"]]],
+    ["Learn", [["Guides", "/guides"], ["Our crawler", "/bot"]]],
+    ["Company", [["Contact us", `mailto:${LEGAL.contactEmail}`]]],
     ["Legal", [["Privacy policy", "/privacy"], ["Terms of service", "/terms"], ["Refund policy", "/refunds"]]],
   ];
   return (
     <footer className="border-t border-line bg-mist">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
         <div>
           <Logo size={28} />
           <p className="mt-4 max-w-xs text-sm text-ink-soft">
