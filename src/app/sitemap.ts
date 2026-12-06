@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = appUrl();
-  return ["", "/features", "/how-it-works", "/pricing", "/privacy", "/terms"].map((path) => ({
+  return ["", "/features", "/how-it-works", "/pricing", "/privacy", "/terms", "/refunds", "/bot"].map((path) => ({
     url: `${base}${path}`,
     changeFrequency: path === "" ? "weekly" : "monthly",
     priority: path === "" ? 1 : path === "/features" || path === "/how-it-works" || path === "/pricing" ? 0.8 : 0.4,

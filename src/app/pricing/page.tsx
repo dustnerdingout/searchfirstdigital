@@ -56,7 +56,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Can I get a refund?",
-    "Yes. Unused credits and the founder deal can be refunded within 14 days of purchase.",
+    "Yes. A credit pack is fully refundable within 14 days if none of its credits were used, and the founder deal is refundable within 14 days for any reason. Billing mistakes are always refunded. See the refund policy for details.",
   ],
 ];
 
@@ -140,7 +140,7 @@ export default function PricingPage() {
             </div>
           </div>
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
-            Prices in US dollars. Unused credits and the founder deal can be refunded within 14 days.
+            Prices in US dollars. Full refunds within 14 days on unused credit packs and the founder deal. <Link href="/refunds" className="underline underline-offset-2 hover:text-ink">Refund policy</Link>
           </p>
         </section>
 

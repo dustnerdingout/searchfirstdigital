@@ -49,3 +49,14 @@ export function organizationJsonLd() {
     description: SITE_DESCRIPTION,
   };
 }
+
+/** Legal details used by the terms, privacy and refund pages. */
+export const LEGAL = {
+  /** The registered business that operates Search First Digital as a DBA. */
+  entity: "[COMPANY NAME]",
+  /** State whose laws govern the terms. */
+  state: "[STATE]",
+  contactEmail: "hello@searchfirstdigital.com",
+  updated: "December 2026",
+  refundDays: 14,
+};
